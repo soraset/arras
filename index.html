@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena.io</title>
+<meta name="claude:search" content="Arena.io is a top-down 2D tank shooter in the style of Arras.io and Diep.io. Drive with WASD, aim with the mouse break shapes for XP, level up and fight AI tanks and a boss in a large dark grid arena.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="game" aria-label="Arena.io game field" tabindex="0"></canvas>
+
+<div id="brand" class="hud">Arena<span>.io</span></div>
+
+<div id="help" class="hud">
+  <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</div>
+  <div><kbd>Mouse</kbd> aim</div>
+  <div><kbd>Click</kbd><kbd>Space</kbd> hold to shoot</div>
+  <div><kbd>E</kbd> auto-fire <b id="autofire">off</b></div>
+  <div><kbd>C</kbd> auto-spin <b id="autospin">off</b></div>
+  <div><kbd>P</kbd> pause</div>
+</div>
+
+<div id="stats" class="hud" aria-live="off"></div>
+
+<div id="notice" class="hud" role="status"></div>
+
+<div id="status" class="hud">
+  <div id="tally"></div>
+  <div class="bar hp"><i id="hp-fill"></i><span id="hp-text"></span></div>
+  <div class="bar xp"><i id="xp-fill"></i><span id="xp-text"></span></div>
+</div>
+
+<div id="death" class="overlay" hidden>
+  <div class="panel">
+    <h1>Tank destroyed</h1>
+    <p id="summary"></p>
+    <button id="respawn" type="button">Respawn</button>
+  </div>
+</div>
+
+<div id="pause" class="overlay" hidden>
+  <div class="panel">
+    <h1>Paused</h1>
+    <button id="resume" type="button">Resume</button>
+  </div>
+</div>
+
+<div id="touch-note" hidden>This version needs a keyboard and mouse. Touch controls arrive in Stage 5.</div>
+
+<script src="js/utils.js"></script>
+<script src="js/input.js"></script>
+<script src="js/arena.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/projectiles.js"></script>
+<script src="js/tank.js"></script>
+<script src="js/upgrades.js"></script>
+<script src="js/player.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/enemies.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
