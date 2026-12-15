@@ -1,0 +1,42 @@
+/* One deliberate dark theme: a full-screen game field with a light-touch HUD. */
+:root {
+  color-scheme: dark;
+  --void: #0b0e14;
+  --panel: rgba(18, 23, 33, 0.86);
+  --line: #2b3446;
+  --text: #e7ecf5;
+  --muted: #8d99ae;
+  --accent: #35c4e8;
+  --font: "Ubuntu", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--void); }
+body { color: var(--text); font: 13px/1.5 var(--font); user-select: none; }
+#game { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; outline: none; }
+.hud { position: fixed; pointer-events: none; }
+#brand { top: 14px; left: 16px; font-size: 22px; font-weight: 700; }
+#brand span { color: var(--accent); }
+#help { left: 16px; bottom: 16px; padding: 10px 14px; background: var(--panel); border: 2px solid var(--line); border-radius: 8px; color: var(--muted); }
+#help b { color: var(--text); }
+#help b.on { color: var(--accent); }
+kbd { display: inline-block; min-width: 20px; margin-right: 3px; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; color: var(--text); font: inherit; text-align: center; }
+#stats { top: 14px; right: 16px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; white-space: pre; }
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5, 7, 11, 0.62); }
+.panel { min-width: 220px; padding: 22px 28px; text-align: center; background: var(--panel); border: 2px solid var(--line); border-radius: 10px; }
+.panel h1 { margin: 0 0 14px; font-size: 22px; }
+button { padding: 8px 26px; border: 0; border-radius: 6px; background: var(--accent); color: var(--void); font: 700 14px var(--font); cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+#touch-note { position: fixed; left: 16px; right: 16px; top: 45%; padding: 14px; text-align: center; background: var(--panel); border: 2px solid var(--line); border-radius: 8px; }
+#status { left: 50%; bottom: 16px; width: min(440px, 36vw); transform: translateX(-50%); text-align: center; }
+#tally { margin-bottom: 4px; color: var(--muted); }
+.bar { position: relative; height: 18px; margin-top: 4px; overflow: hidden; background: var(--panel); border: 2px solid var(--line); border-radius: 9px; }
+.bar i { position: absolute; inset: 0 auto 0 0; }
+.bar.hp i { background: #2f9e5b; }
+.bar.xp i { background: #9a7b16; }
+.bar span { position: relative; display: block; font-size: 11px; font-weight: 700; line-height: 14px; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px #000; }
+#notice { top: 64px; left: 0; right: 0; text-align: center; font-size: 20px; font-weight: 700; text-shadow: 0 2px 4px #000; }
+.panel p { max-width: 320px; margin: 0 auto 16px; color: var(--muted); }
+button:disabled { opacity: 0.4; cursor: default; }
+@media (max-width: 800px) { #status { width: 60vw; } }
+@media (max-width: 600px) { #help, #stats { display: none; } }
